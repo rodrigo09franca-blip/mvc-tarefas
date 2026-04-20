@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Lista Tarefas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1><span class="logo-dot"></span>Rodrigo N29 INI3AM</h1>
+        <button class="btn-primary" onclick="window.location='/nova-tarefa'">Nova tarefa</button>
+    </header>
+
+    <div class="container">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome da tarefa</th>
+                        <th>Prazo</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(listaTarefas && listaTarefas.length > 0){ 
+                        let situacao = ["Cancelada","Pendente","Iniciada","Finalizada","Em Atraso"]
+                        let badgeClass = ["badge-cancelada","badge-pendente","badge-iniciada","badge-finalizada","badge-atraso"]
+                        listaTarefas.forEach((item)=>{ %>
+                    <tr>
+                        <td>#<%= item.id_tarefa %></td>
+                        <td><%= item.nome_tarefa %></td>
+                        <td><%= moment(item.prazo_tarefa).format('L') %></td>
+                        <td>
+                            <span class="badge <%= badgeClass[item.situacao_tarefa] %>">
+                                <%= situacao[item.situacao_tarefa] %>
+                            </span>
+                        </td>
+                        <td>
+                            <div class="acoes">
+                                <a href="/editar?id=<%= item.id_tarefa %>" class="btn-acao btn-editar">Editar</a>
+                                <a href="/excluir?id=<%= item.id_tarefa %>" class="btn-acao btn-excluir" onclick="return confirm('Deseja excluir a tarefa?')">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }); }else{ %>
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <div class="icon">📋</div>
+                                <p>Nenhuma tarefa encontrada</p>
+                            </div>
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
